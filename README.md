@@ -12,8 +12,11 @@ Covenant is an ASP.NET Core, cross-platform application that includes a web-base
 ![Covenant Dashboard](https://github.com/cobbr/Covenant/wiki/images/covenant-gui-dashboard.png)
 
 ## Quick-Start Guide
-
-Please see the [Installation and Startup](https://github.com/cobbr/Covenant/wiki/Installation-And-Startup) guide to get started with Covenant!
+```
+git clone --recurse-submodules https://github.com/attackframeOS/Covenant.git
+cd Covenant/Covenant
+docker-compose up -d --build
+```
 
 The [Wiki](https://github.com/cobbr/Covenant/wiki) documents most of Covenant's core features and how to use them.
 
@@ -32,6 +35,4 @@ Covenant has several key features that make it useful and differentiate it from 
 * **Tracking Indicators** - Covenant tracks “indicators” throughout an operation, and summarizes them in the Indicators menu. This allows an operator to conduct actions that are tracked throughout an operation and easily summarize those actions to the blue team during or at the end of an assessment for deconfliction and educational purposes. This feature is still in it’s infancy and still has room for improvement.
 * **Developed in C#** - Personally, I enjoy developing in C#, which may not be a surprise for anyone that has read my latest blogs or tools. Not everyone might agree that development in C# is ideal, but hopefully everyone agrees that it is nice to have all components of the framework written in the same language. I’ve found it very convenient to write the server, client, and implant all in the same language. This may not be a true “feature”, but hopefully it allows others to contribute to the project fairly easily.
 
-### Questions and Discussion
 
-Have questions or want to chat more about Covenant? Join the #Covenant channel in the [BloodHound Gang Slack](https://bloodhoundgang.herokuapp.com/).

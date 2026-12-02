@@ -1,10 +1,12 @@
-FROM mcr.microsoft.com/dotnet/core/sdk:3.1 AS build
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /app
 
 COPY . ./
 RUN dotnet publish -c Release -o out
 
-FROM mcr.microsoft.com/dotnet/core/sdk:3.1 AS runtime
+# Covenant compiles Grunt implants at runtime, so it needs the full SDK
+# (not just the aspnet runtime) present in the final image.
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS runtime
 WORKDIR /app
 COPY --from=build /app/out .
 COPY ./Data ./Data

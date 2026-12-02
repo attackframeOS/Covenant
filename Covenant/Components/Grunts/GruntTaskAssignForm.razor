@@ -4,7 +4,6 @@
 @using System.Threading
 @using System.Threading.Tasks
 @using Microsoft.AspNetCore.Components.Forms
-@using BlazorInputFile
 @using Covenant.Core
 @using Covenant.Models.Grunts
 
@@ -108,24 +107,23 @@ else
     }
 
     private string ErrorMessage { get; set; }
-    private async Task OnUpload(IFileListEntry[] files)
+    private async Task OnUpload(InputFileChangeEventArgs e)
     {
         try
         {
             await UploadSemaphore.WaitAsync();
             this.UploadInProgress = true;
             this.StateHasChanged();
-            for (int i = 0; i < files.Length; i++)
+            var files = e.GetMultipleFiles(e.FileCount);
+            for (int i = 0; i < files.Count; i++)
             {
                 if (files[i] != null)
                 {
                     MemoryStream ms = new MemoryStream();
-                    await files[i].Data.CopyToAsync(ms);
+                    await files[i].OpenReadStream(1024L * 1024L * 1024L).CopyToAsync(ms);
 
                     GruntTaskOption option = this.GruntTask.Options.Where(O => O.FileOption).ToList()[i];
                     option.Value = Convert.ToBase64String(ms.ToArray());
-
-                    files[i] = null;
                 }
             }
         }

@@ -3,8 +3,6 @@
 @using System.Linq
 @using Covenant.Models.Listeners
 
-@using BlazorInputFile
-
 <EditForm Model="Listener" OnValidSubmit="OnFormSubmit">
     <DataAnnotationsValidator />
     <div class="form-group">
@@ -153,14 +151,14 @@
         }
     }
 
-    private async Task FileUpload(IFileListEntry[] files)
+    private async Task FileUpload(InputFileChangeEventArgs e)
     {
-        IFileListEntry file = files.FirstOrDefault();
+        IBrowserFile file = e.File;
         if (file != null)
         {
             using (MemoryStream ms = new MemoryStream())
             {
-                await file.Data.CopyToAsync(ms);
+                await file.OpenReadStream(1024L * 1024L * 1024L).CopyToAsync(ms);
                 Listener.SSLCertificate = Convert.ToBase64String(ms.ToArray());
             }
         }

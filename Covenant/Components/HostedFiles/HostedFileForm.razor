@@ -2,7 +2,6 @@
 @using Microsoft.JSInterop
 @using Microsoft.AspNetCore.Components.Forms
 @using Covenant.Models.Listeners
-@using BlazorInputFile
 @inject IJSRuntime IJSRuntime
 
 <EditForm Model="HostedFile" OnValidSubmit="OnFormSubmit">
@@ -42,14 +41,18 @@
     [Parameter]
     public RenderFragment ChildContent { get; set; }
 
-    private async Task FileUpload(IFileListEntry[] files)
+    // Max bytes read from an uploaded file. The built-in InputFile defaults to
+    // 512 KB, which is too small for hosted files; allow up to 1 GiB.
+    private const long MaxUploadSize = 1024L * 1024L * 1024L;
+
+    private async Task FileUpload(InputFileChangeEventArgs e)
     {
-        IFileListEntry file = files.FirstOrDefault();
+        IBrowserFile file = e.File;
         if (file != null)
         {
             using (MemoryStream ms = new MemoryStream())
             {
-                await file.Data.CopyToAsync(ms);
+                await file.OpenReadStream(MaxUploadSize).CopyToAsync(ms);
                 HostedFile.Content = Convert.ToBase64String(ms.ToArray());
             }
         }

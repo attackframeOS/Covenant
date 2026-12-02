@@ -7,7 +7,7 @@
 @using System.IO
 @using Microsoft.JSInterop
 
-@using BlazorInputFile
+@using Microsoft.AspNetCore.Components.Forms
 @using YamlDotNet.Serialization
 
 @using Covenant.Core
@@ -139,15 +139,15 @@
 
     private string ErrorMessage { get; set; }
     private List<GruntTask> ImportedTasks { get; set; } = null;
-    private async Task OnUploadImport(IFileListEntry[] files)
+    private async Task OnUploadImport(InputFileChangeEventArgs e)
     {
         try
         {
-            IFileListEntry file = files.FirstOrDefault();
+            IBrowserFile file = e.File;
             if (file != null)
             {
                 MemoryStream ms = new MemoryStream();
-                await file.Data.CopyToAsync(ms);
+                await file.OpenReadStream(1024L * 1024L * 1024L).CopyToAsync(ms);
                 string yaml = Common.CovenantEncoding.GetString(ms.ToArray());
                 IDeserializer deserializer = new DeserializerBuilder().Build();
                 List<SerializedGruntTask> serialized = deserializer.Deserialize<List<SerializedGruntTask>>(yaml);

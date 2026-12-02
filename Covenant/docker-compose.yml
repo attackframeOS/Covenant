@@ -1,0 +1,25 @@
+# docker-compose for Covenant (.NET 8)
+# Build:   docker compose build
+# Run:     docker compose up -d
+# Logs:    docker compose logs -f
+# Stop:    docker compose down
+#
+# Web UI (HTTPS) is served on https://127.0.0.1:7443
+# Ports 80/443 are exposed for HTTP/HTTPS listeners you create in Covenant.
+
+services:
+  covenant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: covenant:latest
+    container_name: covenant
+    ports:
+      - "7443:7443"   # Covenant web UI (HTTPS)
+      - "80:80"       # HTTP listeners
+      - "443:443"     # HTTPS listeners
+    volumes:
+      # Persist the SQLite DB (covenant.db), generated implants,
+      # downloads, logs, etc. across container rebuilds.
+      - ./Data:/app/Data
+    restart: unless-stopped
