@@ -139,11 +139,11 @@
 
     private string ErrorMessage { get; set; }
     private List<GruntTask> ImportedTasks { get; set; } = null;
-    private async Task OnUploadImport(InputFileChangeEventArgs e)
+    private async Task OnUploadImport(InputFileChangeEventArgs args)
     {
         try
         {
-            IBrowserFile file = e.File;
+            IBrowserFile file = args.File;
             if (file != null)
             {
                 MemoryStream ms = new MemoryStream();
